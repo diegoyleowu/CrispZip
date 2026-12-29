@@ -33,12 +33,13 @@
 
 直接前往 **[GitHub Releases 最新版本](https://github.com/diegoyleowu/CrispZip/releases/latest)** 下载：
 
-### 🪟 Windows 版（`CrispZip-Windows-x64.zip`）
-- **绿色便携、免装运行库**：解压后直接双击 **`CrispZip.exe`** 即可使用，已内置 7-Zip 解压引擎（支持 RAR/RAR5/7Z/ZIP 及加密包）。
-- **右键菜单一键注册**：双击同目录下的 **`安装右键菜单.bat`**（无需管理员权限），即可在资源管理器右键任意压缩包或文件夹快速调用「用清压打开 / 解压」或「用清压压缩此文件夹」。
+### 🪟 Windows 版（推荐直接下载 `CrispZip-Setup-x64.exe`）
+- **零解压、双击直接安装**：下载 **`CrispZip-Setup-x64.exe`** 双击运行，免管理员权限、免装 .NET 运行库，支持一键勾选「桌面快捷方式」和「资源管理器右键菜单」。
+- 已内置 7-Zip 解压引擎（支持 RAR/RAR5/7Z/ZIP 及加密包，附带完整 `7-Zip-License.txt`）。
+- 如偏好绿色免安装版，也可下载 `CrispZip-Windows-x64-Portable.zip`。
 
-### 🍎 macOS 版（`CrispZip-macOS.zip`）
-- 解压后将 **`清压.app`** 拖入「应用程序」文件夹即可使用。
+### 🍎 macOS 版（推荐直接下载 `CrispZip-macOS.dmg`）
+- **零解压、双击挂载安装**：下载 **`CrispZip-macOS.dmg`** 双击打开，把 **`清压.app`** 拖进 `Applications` 文件夹即可。
 - 设为默认解压：在访达中右键任意 `.rar` / `.7z` / `.zip` → **显示简介 (`⌘I`)** → **打开方式** 选 **「清压」** → 点击 **「全部更改」**。
 - 推荐通过 Homebrew 安装可选后端以获得完整加密 RAR5 / 7Z 支持（不装也可直接使用系统自带 `bsdtar` / `ditto`）：
   ```bash

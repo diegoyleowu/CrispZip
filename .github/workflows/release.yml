@@ -20,10 +20,11 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Publish Windows x64 portable package
+      - name: Publish Windows x64 portable & installer
         shell: pwsh
         run: |
           dotnet publish windows/CrispZip.csproj -c Release -r win-x64 -o dist/CrispZip-Windows
+          Remove-Item -Force "dist/CrispZip-Windows/*.pdb" -ErrorAction SilentlyContinue
           if (Test-Path "C:\Program Files\7-Zip\7z.exe") {
             Copy-Item "C:\Program Files\7-Zip\7z.exe" "dist/CrispZip-Windows/"
             Copy-Item "C:\Program Files\7-Zip\7z.dll" "dist/CrispZip-Windows/"
@@ -32,36 +33,47 @@ jobs:
             Copy-Item "C:\Program Files\7-Zip\License.txt" "dist/CrispZip-Windows/7-Zip-License.txt"
           }
           Copy-Item "LICENSE" "dist/CrispZip-Windows/LICENSE.txt"
-          Copy-Item "windows/安装右键菜单.bat" "dist/CrispZip-Windows/"
-          Compress-Archive -Path "dist/CrispZip-Windows/*" -DestinationPath "CrispZip-Windows-x64.zip" -Force
+          Copy-Item "windows/安装右键菜单.bat" "dist/CrispZip-Windows/install-context-menu.bat"
+
+          # Build zero-extract Setup.exe with Inno Setup
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc "windows\installer.iss"
+
+          # Also build portable zip
+          Compress-Archive -Path "dist/CrispZip-Windows/*" -DestinationPath "dist/CrispZip-Windows-x64-Portable.zip" -Force
+          Get-ChildItem dist/
 
       - uses: actions/upload-artifact@v4
         with:
-          name: CrispZip-Windows-x64
-          path: CrispZip-Windows-x64.zip
+          name: CrispZip-Windows
+          path: |
+            dist/CrispZip-Setup-x64.exe
+            dist/CrispZip-Windows-x64-Portable.zip
 
   build-macos:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build macOS 清压.app
+      - name: Build macOS 清压.app & DMG
         run: |
-          mkdir -p "dist/清压.app/Contents/MacOS" "dist/清压.app/Contents/Resources"
+          mkdir -p "dist/dmg-root/清压.app/Contents/MacOS" "dist/dmg-root/清压.app/Contents/Resources"
           swift macos/make_icon.swift dist/AppIcon.iconset
-          iconutil -c icns dist/AppIcon.iconset -o "dist/清压.app/Contents/Resources/AppIcon.icns"
-          swiftc -O -swift-version 5 -framework Cocoa macos/Sources/main.swift -o "dist/清压.app/Contents/MacOS/CrispZip"
-          cp macos/Info.plist "dist/清压.app/Contents/Info.plist"
-          codesign --force --deep --sign - "dist/清压.app" || true
-          mkdir -p dist/mac-pkg
-          cp -R "dist/清压.app" dist/mac-pkg/
-          cp LICENSE dist/mac-pkg/LICENSE.txt
-          ditto -c -k --sequesterRsrc dist/mac-pkg "CrispZip-macOS.zip"
+          iconutil -c icns dist/AppIcon.iconset -o "dist/dmg-root/清压.app/Contents/Resources/AppIcon.icns"
+          swiftc -O -swift-version 5 -framework Cocoa macos/Sources/main.swift -o "dist/dmg-root/清压.app/Contents/MacOS/CrispZip"
+          cp macos/Info.plist "dist/dmg-root/清压.app/Contents/Info.plist"
+          codesign --force --deep --sign - "dist/dmg-root/清压.app" || true
+          cp LICENSE dist/dmg-root/LICENSE.txt
+          ln -s /Applications dist/dmg-root/Applications
+          hdiutil create -volname "清压 CrispZip" -srcfolder dist/dmg-root -ov -format UDZO "dist/CrispZip-macOS.dmg"
 
       - uses: actions/upload-artifact@v4
         with:
           name: CrispZip-macOS
-          path: CrispZip-macOS.zip
+          path: dist/CrispZip-macOS.dmg
 
   release:
     needs: [ build-windows, build-macos ]
@@ -78,7 +90,8 @@ jobs:
         run: |
           gh release create "${GITHUB_REF_NAME}" \
             --repo "${GITHUB_REPOSITORY}" \
-            artifacts/CrispZip-Windows-x64/CrispZip-Windows-x64.zip \
-            artifacts/CrispZip-macOS/CrispZip-macOS.zip \
+            artifacts/CrispZip-Windows/CrispZip-Setup-x64.exe \
+            artifacts/CrispZip-macOS/CrispZip-macOS.dmg \
+            artifacts/CrispZip-Windows/CrispZip-Windows-x64-Portable.zip \
             --title "清压 CrispZip ${GITHUB_REF_NAME}" \
-            --notes "极简轻量化、零广告零后台的原生跨平台解压缩工具（macOS Swift + Windows .NET 8 WPF 绿色便携版）。Windows 便携包内置 7-Zip 引擎并附带完整 7-Zip-License.txt。"
+            --notes "极简轻量化、零广告零后台的原生跨平台解压缩工具。下载即可直接双击安装（Windows .exe 安装向导 / macOS .dmg 磁盘映像），无需先解压。"
