@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace LiteUnzip;
+namespace CrispZip;
 
 public partial class App : Application
 {

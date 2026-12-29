@@ -5,10 +5,10 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <AssemblyName>LiteUnzip</AssemblyName>
-    <RootNamespace>LiteUnzip</RootNamespace>
+    <AssemblyName>CrispZip</AssemblyName>
+    <RootNamespace>CrispZip</RootNamespace>
     <Version>1.0.0</Version>
-    <Product>轻压 LiteUnzip</Product>
+    <Product>清压 CrispZip</Product>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>true</SelfContained>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>

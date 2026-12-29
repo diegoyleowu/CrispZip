@@ -195,7 +195,7 @@ final class ArchiveEngine {
 
     static func extract(archiveURL: URL, toParentDir parentDir: URL, password: String? = nil) throws -> URL {
         let fm = FileManager.default
-        let tmpDir = parentDir.appendingPathComponent(".liteunzip_tmp_\(UUID().uuidString.prefix(8))")
+        let tmpDir = parentDir.appendingPathComponent(".crispzip_tmp_\(UUID().uuidString.prefix(8))")
         try fm.createDirectory(at: tmpDir, withIntermediateDirectories: true)
 
         var succeeded = false
@@ -456,7 +456,7 @@ final class MainWindowController: NSWindowController, NSTableViewDataSource, NST
     private var lastOutputURL: URL?
     private var isBusy = false
 
-    private let defaultsAutoKey = "LiteUnzipAutoExtract"
+    private let defaultsAutoKey = "CrispZipAutoExtract"
 
     init() {
         let win = NSWindow(
@@ -465,7 +465,7 @@ final class MainWindowController: NSWindowController, NSTableViewDataSource, NST
             backing: .buffered,
             defer: false
         )
-        win.title = "轻压 LiteUnzip"
+        win.title = "清压 CrispZip"
         win.titlebarAppearsTransparent = true
         win.minSize = NSSize(width: 480, height: 380)
         win.center()
@@ -929,10 +929,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let appItem = NSMenuItem()
         mainMenu.addItem(appItem)
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "关于 轻压 LiteUnzip", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(withTitle: "关于 清压 CrispZip", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "隐藏 轻压", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
-        appMenu.addItem(withTitle: "退出 轻压", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "隐藏 清压", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        appMenu.addItem(withTitle: "退出 清压", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
 
         let fileItem = NSMenuItem()

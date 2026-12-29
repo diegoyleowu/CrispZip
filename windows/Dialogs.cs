@@ -1,7 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 
-namespace LiteUnzip;
+namespace CrispZip;
 
 public static class Dialogs
 {

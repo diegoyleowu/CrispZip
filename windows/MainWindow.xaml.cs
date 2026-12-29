@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Media;
 using Microsoft.Win32;
 
-namespace LiteUnzip;
+namespace CrispZip;
 
 public partial class MainWindow : Window
 {

@@ -1,27 +1,70 @@
-# 轻压 LiteUnzip
+<div align="center">
 
-轻量、原生、无广告的跨平台解压缩小工具（**macOS** + **Windows**）。
+# 🗜️ 清压 CrispZip
 
-## 特性
-- **全格式支持**：ZIP、RAR / RAR5、7Z、TAR.GZ / TGZ / BZ2 / XZ、ISO、CAB 等
-- **智能防散落不套娃**：包内单文件/单目录直接解出，多文件自动建同名目录，重名自动编号不覆盖，自动清理 `__MACOSX`
-- **加密包自动弹窗**：遇到加密的 ZIP / 7Z / RAR 自动弹出密码框
-- **拖放即解压 / 拖放即压缩**：拖入压缩包自动解压并预览列表；拖入普通文件/文件夹一键压缩为 ZIP 或 7Z（可选加密，自动剔除 `.DS_Store` 和 `__MACOSX`）
+**极简轻量化 · 零广告零后台 · macOS & Windows 双端原生解压缩工具**
 
-## 下载使用
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-lightgrey.svg)](https://github.com/diegoyleowu/CrispZip/releases)
+[![Release](https://img.shields.io/github/v/release/diegoyleowu/CrispZip?label=Download)](https://github.com/diegoyleowu/CrispZip/releases/latest)
 
-前往本仓库 **[Releases 页面](../../releases)** 直接下载对应版本：
+拖进去就解，点一下就压。不弹广告、不驻后台、不套娃、不留垃圾文件。
 
-### Windows 版 (`LiteUnzip-Windows-x64.zip`)
-- 绿色免安装，内置官方 7-Zip 引擎（支持完整 RAR/RAR5 与 7Z），无需额外装运行库。
-- 解压后双击 **`LiteUnzip.exe`** 即可使用。
-- 可选运行同目录下的 **`安装右键菜单.bat`**（免管理员权限），即可在资源管理器右键任意压缩包或文件夹快速调用轻压。
+[立即下载 Releases](https://github.com/diegoyleowu/CrispZip/releases/latest) · [功能亮点](#-核心卖点) · [快速上手](#-下载与使用) · [开源与许可](#-开源协议与第三方许可)
 
-### macOS 版 (`LiteUnzip-macOS.zip`)
-- 纯原生 Swift + AppKit，主程序仅 ~230 KB。
-- 解压后将 **`轻压.app`** 拖入「应用程序」文件夹即可。
-- 推荐安装 `brew install sevenzip unar` 以获得完整加密 RAR5 / 7Z 支持（不装也可使用系统自带 `bsdtar` / `ditto`）。
+</div>
 
-## 本地编译
-- **macOS**：`cd macos && ./build.sh`
-- **Windows**：`dotnet publish windows/LiteUnzip.csproj -c Release -r win-x64`
+---
+
+## ✨ 核心卖点
+
+| 痛点 | 清压 CrispZip 的解法 |
+|---|---|
+| **广告弹窗、全家桶、后台常驻** | **100% 开源纯原生**，零广告、零遥测、零开机自启，关窗即退出 |
+| **体积臃肿、启动慢** | **极简轻量化**：macOS 原生 Swift + AppKit（主程序仅 ~230 KB）；Windows 原生 .NET 8 WPF 绿色便携版，解压即用 |
+| **格式不全、中文乱码** | **全格式通吃**：支持 **ZIP · RAR / RAR5 · 7Z · TAR.GZ / TGZ · BZ2 · XZ · ISO · CAB**，完整支持加密包自动弹密码框，UTF-8/GBK 中文文件名不乱码 |
+| **解压一地鸡毛或层层套娃** | **智能防散落不套娃**：包内只有 1 个文件/文件夹时直接解出；有多个散文件时自动创建同名文件夹，重名自动编号不覆盖 |
+| **Mac 压缩包发给 Windows 一堆垃圾** | **自动清理系统垃圾**：压缩时自动剔除 `.DS_Store` 与 `__MACOSX`，解压时同步清理 `__MACOSX`，跨平台协作干干净净 |
+| **想先看看包里有什么** | **预览 + 拖放一体**：窗口内实时预览压缩包文件列表与体积，支持拖放自动解压、批量解压、拖放一键加密压缩（ZIP / 7Z） |
+
+---
+
+## 📦 下载与使用
+
+直接前往 **[GitHub Releases 最新版本](https://github.com/diegoyleowu/CrispZip/releases/latest)** 下载：
+
+### 🪟 Windows 版（`CrispZip-Windows-x64.zip`）
+- **绿色便携、免装运行库**：解压后直接双击 **`CrispZip.exe`** 即可使用，已内置 7-Zip 解压引擎（支持 RAR/RAR5/7Z/ZIP 及加密包）。
+- **右键菜单一键注册**：双击同目录下的 **`安装右键菜单.bat`**（无需管理员权限），即可在资源管理器右键任意压缩包或文件夹快速调用「用清压打开 / 解压」或「用清压压缩此文件夹」。
+
+### 🍎 macOS 版（`CrispZip-macOS.zip`）
+- 解压后将 **`清压.app`** 拖入「应用程序」文件夹即可使用。
+- 设为默认解压：在访达中右键任意 `.rar` / `.7z` / `.zip` → **显示简介 (`⌘I`)** → **打开方式** 选 **「清压」** → 点击 **「全部更改」**。
+- 推荐通过 Homebrew 安装可选后端以获得完整加密 RAR5 / 7Z 支持（不装也可直接使用系统自带 `bsdtar` / `ditto`）：
+  ```bash
+  brew install sevenzip unar
+  ```
+
+---
+
+## 🛠️ 从源码构建
+
+### macOS（需 macOS 13+ 与 Xcode Command Line Tools）
+```bash
+cd macos
+./build.sh
+```
+编译产物自动安装至 `/Applications/清压.app`。
+
+### Windows（需 .NET 8 SDK）
+```powershell
+dotnet publish windows/CrispZip.csproj -c Release -r win-x64
+```
+
+---
+
+## 📄 开源协议与第三方许可
+
+- 本项目原创源码基于 **[MIT License](LICENSE)** 开源，仓库中**不包含**任何第三方闭源或二进制文件。
+- **Windows 解压引擎说明**：Windows Release 便携包内置的 `7z.exe` / `7z.dll` 基于 **[7-Zip](https://www.7-zip.org/)**（遵循 **GNU LGPL-2.1 + unRAR 许可**），完整许可文本随安装包一同分发（见压缩包内 `7-Zip-License.txt`）。
+- **macOS 可选外部工具**：如用户在本地通过 Homebrew 自行安装 `7zz`（7-Zip, LGPL-2.1）或 `unar`（The Unarchiver, LGPL-2.1），本应用将自动调用以增强 RAR5 / 加密包支持。

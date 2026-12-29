@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 
-namespace LiteUnzip;
+namespace CrispZip;
 
 public record ArchiveEntry(string DisplayName, string RawPath, string SizeText, long Size, bool IsDir);
 
@@ -208,7 +208,7 @@ public static class ArchiveEngine
 
     public static string Extract(string archivePath, string parentDir, string? password = null)
     {
-        var tmpDir = Path.Combine(parentDir, $".liteunzip_tmp_{Guid.NewGuid():N}"[..24]);
+        var tmpDir = Path.Combine(parentDir, $".crispzip_tmp_{Guid.NewGuid():N}"[..23]);
         Directory.CreateDirectory(tmpDir);
         bool succeeded = false;
 
