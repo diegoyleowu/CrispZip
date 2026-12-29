@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>轻压</string>
+    <key>CFBundleDisplayName</key>
+    <string>轻压</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.diego.liteunzip</string>
+    <key>CFBundleVersion</key>
+    <string>1.0.0</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleExecutable</key>
+    <string>LiteUnzip</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>Archive File</string>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+            <key>LSHandlerRank</key>
+            <string>Alternate</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>zip</string>
+                <string>rar</string>
+                <string>7z</string>
+                <string>tar</string>
+                <string>gz</string>
+                <string>tgz</string>
+                <string>bz2</string>
+                <string>tbz2</string>
+                <string>xz</string>
+                <string>txz</string>
+                <string>zst</string>
+                <string>iso</string>
+                <string>cab</string>
+            </array>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>public.zip-archive</string>
+                <string>public.archive</string>
+                <string>org.gnu.gnu-zip-archive</string>
+                <string>org.gnu.gnu-tar-archive</string>
+                <string>public.tar-archive</string>
+                <string>com.rarlab.rar-archive</string>
+                <string>org.7-zip.7-zip-archive</string>
+            </array>
+        </dict>
+    </array>
+</dict>
+</plist>

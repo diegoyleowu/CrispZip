@@ -1,0 +1,75 @@
+name: Build & Release LiteUnzip
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish Windows x64 portable app
+        run: |
+          dotnet publish windows/LiteUnzip.csproj -c Release -r win-x64 -o dist/LiteUnzip-Windows
+          if (Test-Path "C:\Program Files\7-Zip\7z.exe") {
+            Copy-Item "C:\Program Files\7-Zip\7z.exe" "dist/LiteUnzip-Windows/"
+            Copy-Item "C:\Program Files\7-Zip\7z.dll" "dist/LiteUnzip-Windows/"
+          }
+          Copy-Item "windows/安装右键菜单.bat" "dist/LiteUnzip-Windows/"
+          Compress-Archive -Path "dist/LiteUnzip-Windows/*" -DestinationPath "LiteUnzip-Windows-x64.zip" -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LiteUnzip-Windows-x64
+          path: LiteUnzip-Windows-x64.zip
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build macOS 轻压.app
+        run: |
+          mkdir -p "dist/轻压.app/Contents/MacOS" "dist/轻压.app/Contents/Resources"
+          swift macos/make_icon.swift dist/AppIcon.iconset
+          iconutil -c icns dist/AppIcon.iconset -o "dist/轻压.app/Contents/Resources/AppIcon.icns"
+          swiftc -O -swift-version 5 -framework Cocoa macos/Sources/main.swift -o "dist/轻压.app/Contents/MacOS/LiteUnzip"
+          cp macos/Info.plist "dist/轻压.app/Contents/Info.plist"
+          codesign --force --deep --sign - "dist/轻压.app" || true
+          ditto -c -k --sequesterRsrc --keepParent "dist/轻压.app" "LiteUnzip-macOS.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LiteUnzip-macOS
+          path: LiteUnzip-macOS.zip
+
+  release:
+    needs: [ build-windows, build-macos ]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            artifacts/LiteUnzip-Windows-x64/LiteUnzip-Windows-x64.zip \
+            artifacts/LiteUnzip-macOS/LiteUnzip-macOS.zip \
+            --title "轻压 LiteUnzip ${GITHUB_REF_NAME}" \
+            --notes "轻量、原生、无广告的跨平台解压缩工具（macOS Swift 原生 + Windows .NET 8 WPF 绿色便携版）。"
