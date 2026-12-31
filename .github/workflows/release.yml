@@ -2,7 +2,6 @@ name: Build & Release CrispZip
 
 on:
   push:
-    branches: [ main ]
     tags: [ 'v*' ]
   workflow_dispatch:
 
@@ -63,7 +62,9 @@ jobs:
           mkdir -p "dist/dmg-root/清压.app/Contents/MacOS" "dist/dmg-root/清压.app/Contents/Resources"
           swift macos/make_icon.swift dist/AppIcon.iconset
           iconutil -c icns dist/AppIcon.iconset -o "dist/dmg-root/清压.app/Contents/Resources/AppIcon.icns"
-          swiftc -O -swift-version 5 -framework Cocoa macos/Sources/main.swift -o "dist/dmg-root/清压.app/Contents/MacOS/CrispZip"
+          swiftc -O -swift-version 5 -target arm64-apple-macos13.0 -framework Cocoa macos/Sources/main.swift -o dist/CrispZip-arm64
+          swiftc -O -swift-version 5 -target x86_64-apple-macos13.0 -framework Cocoa macos/Sources/main.swift -o dist/CrispZip-x86_64
+          lipo -create dist/CrispZip-arm64 dist/CrispZip-x86_64 -output "dist/dmg-root/清压.app/Contents/MacOS/CrispZip"
           cp macos/Info.plist "dist/dmg-root/清压.app/Contents/Info.plist"
           codesign --force --deep --sign - "dist/dmg-root/清压.app" || true
           cp LICENSE dist/dmg-root/LICENSE.txt

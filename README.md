@@ -39,7 +39,11 @@
 - 如偏好绿色免安装版，也可下载 `CrispZip-Windows-x64-Portable.zip`。
 
 ### 🍎 macOS 版（推荐直接下载 `CrispZip-macOS.dmg`）
+- **Universal 通用版（Apple Silicon + Intel，支持 macOS 13.0 及以上，含 macOS 15 Sequoia）**。
 - **零解压、双击挂载安装**：下载 **`CrispZip-macOS.dmg`** 双击打开，把 **`清压.app`** 拖进 `Applications` 文件夹即可。
+- **首次打开提示“无法验证开发者 / 已损坏”？**（因个人开源软件未购买苹果开发者签名）：
+  - 方法 1：前往 **系统设置 → 隐私与安全性**，滑到底部点击 **「仍要打开」**；
+  - 方法 2：打开终端执行一句 `xattr -cr /Applications/清压.app` 后即可正常双击打开。
 - 设为默认解压：在访达中右键任意 `.rar` / `.7z` / `.zip` → **显示简介 (`⌘I`)** → **打开方式** 选 **「清压」** → 点击 **「全部更改」**。
 - 推荐通过 Homebrew 安装可选后端以获得完整加密 RAR5 / 7Z 支持（不装也可直接使用系统自带 `bsdtar` / `ditto`）：
   ```bash
